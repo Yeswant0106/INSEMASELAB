@@ -12,5 +12,12 @@ class TestCalculator(unittest.TestCase):
         self.assertEqual(add(-4, 4), 0)
 
 
+    def test_addition_is_commutative(self):
+        for a, b in [(0, 0), (-9, -5), (10**40, 1), (1.25, 0.5)]:
+            with self.subTest(a=a, b=b):
+                self.assertEqual(add(a, b), a + b)
+                self.assertEqual(add(a, b), add(b, a))
+
+
 if __name__ == "__main__":
     unittest.main()
